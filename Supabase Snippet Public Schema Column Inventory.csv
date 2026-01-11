@@ -1,0 +1,129 @@
+table_name,column_name,data_type,is_nullable,column_default
+audit_logs,audit_id,uuid,NO,uuid_generate_v4()
+audit_logs,action,character varying,NO,null
+audit_logs,timestamp,timestamp with time zone,YES,now()
+audit_logs,user_id,uuid,YES,null
+audit_logs,table_name,character varying,YES,null
+audit_logs,record_id,uuid,YES,null
+audit_logs,old_values,jsonb,YES,null
+audit_logs,new_values,jsonb,YES,null
+audit_logs,ip_address,inet,YES,null
+audit_logs,user_agent,text,YES,null
+audit_logs,user_name,character varying,YES,null
+chat_messages,message_id,uuid,NO,uuid_generate_v4()
+chat_messages,project_id,uuid,NO,null
+chat_messages,sender_id,uuid,NO,null
+chat_messages,sender_name,character varying,NO,null
+chat_messages,sender_role,character varying,NO,null
+chat_messages,message_text,text,NO,null
+chat_messages,created_at,timestamp with time zone,YES,now()
+chat_messages,updated_at,timestamp with time zone,YES,now()
+document_slots,document_id,uuid,NO,uuid_generate_v4()
+document_slots,title,character varying,NO,null
+document_slots,type,USER-DEFINED,NO,null
+document_slots,status,text,YES,null
+document_slots,created_at,timestamp with time zone,YES,now()
+document_slots,updated_at,timestamp with time zone,YES,now()
+document_slots,ref_file_name,text,YES,null
+document_slots,ref_file_size,text,YES,null
+document_slots,ref_file_mime_type,text,YES,null
+document_slots,deadline_date,date,YES,null
+document_slots,deadline_time,time without time zone,YES,null
+document_slots,allowed_extensions,character varying,YES,null
+document_slots,bucket_url,text,YES,null
+document_upload,created_at,timestamp with time zone,NO,now()
+document_upload,slot_id,uuid,NO,null
+document_upload,project_id,uuid,NO,null
+document_upload,document_name,text,YES,null
+document_upload,document_size,text,YES,null
+document_upload,document_mime_type,text,YES,null
+document_upload,plag_score,double precision,YES,null
+document_upload,marks,double precision,YES,null
+document_upload,reviews,text,YES,null
+document_upload,bucket_url,text,YES,null
+document_upload,storage_path,text,YES,null
+fyp_managers,manager_id,uuid,NO,null
+fyp_managers,user_id,uuid,NO,null
+fyp_managers,designation,character varying,NO,null
+fyp_managers,created_at,timestamp with time zone,YES,now()
+fyp_managers,updated_at,timestamp with time zone,YES,now()
+meetings,meeting_id,uuid,NO,uuid_generate_v4()
+meetings,title,character varying,NO,null
+meetings,date,timestamp with time zone,NO,null
+meetings,summary,text,YES,null
+meetings,status,USER-DEFINED,YES,'scheduled'::meeting_status
+meetings,supervisor_id,uuid,YES,null
+meetings,meeting_link,text,YES,null
+meetings,duration_minutes,integer,YES,null
+meetings,created_at,timestamp with time zone,YES,now()
+meetings,updated_at,timestamp with time zone,YES,now()
+meetings,project_id,uuid,NO,null
+notifications,notification_id,uuid,NO,uuid_generate_v4()
+notifications,message,text,NO,null
+notifications,trigger,character varying,YES,null
+notifications,status,USER-DEFINED,YES,'unread'::notification_status
+notifications,user_id,uuid,YES,null
+notifications,proposal_id,uuid,YES,null
+notifications,read_at,timestamp with time zone,YES,null
+notifications,created_at,timestamp with time zone,YES,now()
+plagiarism_reports,report_id,uuid,NO,uuid_generate_v4()
+plagiarism_reports,plagiarism_score,numeric,NO,null
+plagiarism_reports,document_id,uuid,YES,null
+plagiarism_reports,student_id,uuid,YES,null
+plagiarism_reports,report_details,text,YES,null
+plagiarism_reports,generated_at,timestamp with time zone,YES,now()
+plagiarism_reports,created_at,timestamp with time zone,YES,now()
+project_team_members,project_id,uuid,NO,null
+project_team_members,student_id,uuid,NO,null
+project_team_members,role,character varying,YES,'member'::character varying
+project_team_members,is_leader,boolean,YES,false
+project_team_members,contribution_description,text,YES,null
+project_team_members,created_at,timestamp with time zone,YES,now()
+projects,project_id,uuid,NO,uuid_generate_v4()
+projects,title,character varying,NO,null
+projects,description,text,NO,null
+projects,proposal_status,USER-DEFINED,YES,'pending'::proposal_status
+projects,status,USER-DEFINED,YES,'draft'::project_status
+projects,final_grade,character varying,YES,null
+projects,current_semester,character varying,YES,null
+projects,supervisor_id,uuid,YES,null
+projects,created_at,timestamp with time zone,YES,now()
+projects,updated_at,timestamp with time zone,YES,now()
+proposals,proposal_id,uuid,NO,uuid_generate_v4()
+proposals,recommendation_type,USER-DEFINED,NO,null
+proposals,student_id,uuid,YES,null
+proposals,notes,text,YES,null
+proposals,created_at,timestamp with time zone,YES,now()
+proposals,supervisor_id,uuid,NO,null
+proposals,status,text,NO,'student'::text
+proposals,file_data,bytea,NO,null
+proposals,file_name,text,YES,null
+proposals,file_mime_type,text,NO,null
+proposals,title,text,NO,null
+proposals,sub_title,text,NO,null
+students,student_id,uuid,NO,null
+students,reg_number,character varying,NO,null
+students,degree_program,character varying,NO,null
+students,created_at,timestamp with time zone,YES,now()
+students,updated_at,timestamp with time zone,YES,now()
+students,user_id,uuid,NO,null
+students,cgpa,numeric,YES,null
+supervisors,supervisor_id,uuid,NO,null
+supervisors,designation,character varying,NO,null
+supervisors,specialization,text,YES,null
+supervisors,status,USER-DEFINED,YES,'active'::user_status
+supervisors,created_at,timestamp with time zone,YES,now()
+supervisors,updated_at,timestamp with time zone,YES,now()
+supervisors,user_id,uuid,NO,null
+supervisors,supervising_projects_numbers,bigint,NO,'0'::bigint
+supervisors,Office_Hours,text,YES,null
+supervisors,Office,text,YES,null
+users,user_id,uuid,NO,uuid_generate_v4()
+users,name,character varying,NO,null
+users,email,character varying,NO,null
+users,password,character varying,NO,null
+users,role,USER-DEFINED,NO,null
+users,is_verified,boolean,YES,false
+users,status,USER-DEFINED,YES,'active'::user_status
+users,created_at,timestamp with time zone,YES,now()
+users,updated_at,timestamp with time zone,YES,now()

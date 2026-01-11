@@ -1,0 +1,101 @@
+table_name,column_name,data_type,character_maximum_length,is_nullable,column_default,constraint_type
+audit_logs,audit_id,uuid,null,NO,uuid_generate_v4(),PRIMARY KEY
+audit_logs,action,character varying,255,NO,null,null
+audit_logs,timestamp,timestamp with time zone,null,YES,now(),null
+audit_logs,user_id,uuid,null,YES,null,FOREIGN KEY
+audit_logs,table_name,character varying,100,YES,null,null
+audit_logs,record_id,uuid,null,YES,null,null
+audit_logs,old_values,jsonb,null,YES,null,null
+audit_logs,new_values,jsonb,null,YES,null,null
+audit_logs,ip_address,inet,null,YES,null,null
+audit_logs,user_agent,text,null,YES,null,null
+audit_logs,user_name,character varying,null,YES,null,null
+chat_messages,message_id,uuid,null,NO,uuid_generate_v4(),PRIMARY KEY
+chat_messages,project_id,uuid,null,NO,null,FOREIGN KEY
+chat_messages,sender_id,uuid,null,NO,null,FOREIGN KEY
+chat_messages,sender_name,character varying,255,NO,null,null
+chat_messages,sender_role,character varying,50,NO,null,null
+chat_messages,message_text,text,null,NO,null,null
+chat_messages,created_at,timestamp with time zone,null,YES,now(),null
+chat_messages,updated_at,timestamp with time zone,null,YES,now(),null
+document_slots,document_id,uuid,null,NO,uuid_generate_v4(),PRIMARY KEY
+document_slots,title,character varying,500,NO,null,null
+document_slots,type,USER-DEFINED,null,NO,null,null
+document_slots,status,text,null,YES,null,null
+document_slots,created_at,timestamp with time zone,null,YES,now(),null
+document_slots,updated_at,timestamp with time zone,null,YES,now(),null
+document_slots,ref_file_name,text,null,YES,null,null
+document_slots,ref_file_size,text,null,YES,null,null
+document_slots,ref_file_mime_type,text,null,YES,null,null
+document_slots,deadline_date,date,null,YES,null,null
+document_slots,deadline_time,time without time zone,null,YES,null,null
+document_slots,allowed_extensions,character varying,null,YES,null,null
+document_slots,bucket_url,text,null,YES,null,null
+document_upload,created_at,timestamp with time zone,null,NO,now(),null
+document_upload,slot_id,uuid,null,NO,null,UNIQUE
+document_upload,slot_id,uuid,null,NO,null,FOREIGN KEY
+document_upload,slot_id,uuid,null,NO,null,PRIMARY KEY
+document_upload,project_id,uuid,null,NO,null,FOREIGN KEY
+document_upload,project_id,uuid,null,NO,null,PRIMARY KEY
+document_upload,document_name,text,null,YES,null,null
+document_upload,document_size,text,null,YES,null,null
+document_upload,document_mime_type,text,null,YES,null,null
+document_upload,plag_score,double precision,null,YES,null,null
+document_upload,marks,double precision,null,YES,null,null
+document_upload,reviews,text,null,YES,null,null
+document_upload,bucket_url,text,null,YES,null,null
+document_upload,storage_path,text,null,YES,null,null
+fyp_managers,manager_id,uuid,null,NO,null,PRIMARY KEY
+fyp_managers,user_id,uuid,null,NO,null,FOREIGN KEY
+fyp_managers,designation,character varying,null,NO,null,null
+fyp_managers,created_at,timestamp with time zone,null,YES,now(),null
+fyp_managers,updated_at,timestamp with time zone,null,YES,now(),null
+meetings,meeting_id,uuid,null,NO,uuid_generate_v4(),PRIMARY KEY
+meetings,title,character varying,500,NO,null,null
+meetings,date,timestamp with time zone,null,NO,null,null
+meetings,summary,text,null,YES,null,null
+meetings,status,USER-DEFINED,null,YES,'scheduled'::meeting_status,null
+meetings,supervisor_id,uuid,null,YES,null,FOREIGN KEY
+meetings,meeting_link,text,null,YES,null,null
+meetings,duration_minutes,integer,null,YES,null,null
+meetings,created_at,timestamp with time zone,null,YES,now(),null
+meetings,updated_at,timestamp with time zone,null,YES,now(),null
+meetings,project_id,uuid,null,NO,null,FOREIGN KEY
+notifications,notification_id,uuid,null,NO,uuid_generate_v4(),PRIMARY KEY
+notifications,message,text,null,NO,null,null
+notifications,trigger,character varying,255,YES,null,null
+notifications,status,USER-DEFINED,null,YES,'unread'::notification_status,null
+notifications,user_id,uuid,null,YES,null,FOREIGN KEY
+notifications,proposal_id,uuid,null,YES,null,FOREIGN KEY
+notifications,proposal_id,uuid,null,YES,null,FOREIGN KEY
+notifications,read_at,timestamp with time zone,null,YES,null,null
+notifications,created_at,timestamp with time zone,null,YES,now(),null
+plagiarism_reports,report_id,uuid,null,NO,uuid_generate_v4(),PRIMARY KEY
+plagiarism_reports,plagiarism_score,numeric,null,NO,null,null
+plagiarism_reports,document_id,uuid,null,YES,null,FOREIGN KEY
+plagiarism_reports,student_id,uuid,null,YES,null,FOREIGN KEY
+plagiarism_reports,report_details,text,null,YES,null,null
+plagiarism_reports,generated_at,timestamp with time zone,null,YES,now(),null
+plagiarism_reports,created_at,timestamp with time zone,null,YES,now(),null
+project_team_members,project_id,uuid,null,NO,null,FOREIGN KEY
+project_team_members,project_id,uuid,null,NO,null,PRIMARY KEY
+project_team_members,project_id,uuid,null,NO,null,FOREIGN KEY
+project_team_members,student_id,uuid,null,NO,null,PRIMARY KEY
+project_team_members,student_id,uuid,null,NO,null,FOREIGN KEY
+project_team_members,student_id,uuid,null,NO,null,FOREIGN KEY
+project_team_members,role,character varying,100,YES,'member'::character varying,null
+project_team_members,is_leader,boolean,null,YES,false,null
+project_team_members,contribution_description,text,null,YES,null,null
+project_team_members,created_at,timestamp with time zone,null,YES,now(),null
+projects,project_id,uuid,null,NO,uuid_generate_v4(),PRIMARY KEY
+projects,title,character varying,500,NO,null,null
+projects,description,text,null,NO,null,null
+projects,proposal_status,USER-DEFINED,null,YES,'pending'::proposal_status,null
+projects,status,USER-DEFINED,null,YES,'draft'::project_status,null
+projects,final_grade,character varying,10,YES,null,null
+projects,current_semester,character varying,50,YES,null,null
+projects,supervisor_id,uuid,null,YES,null,FOREIGN KEY
+projects,created_at,timestamp with time zone,null,YES,now(),null
+projects,updated_at,timestamp with time zone,null,YES,now(),null
+proposals,proposal_id,uuid,null,NO,uuid_generate_v4(),PRIMARY KEY
+proposals,recommendation_type,USER-DEFINED,null,NO,null,null
